@@ -94,7 +94,7 @@ type Project = {
 const projects: Project[] = [
   {
     description:
-      "Framework-agnostic state management library for JavaScript and TypeScript. Used in production across multiple client projects. 8 contributors, 488 weekly downloads.",
+      "Framework-agnostic state management library for JavaScript and TypeScript. Used in production across multiple client projects. 8 contributors, 1,800+ weekly downloads.",
     featured: true,
     image: "/projects/stunk.png",
     name: "Stunk",
@@ -116,12 +116,12 @@ const projects: Project[] = [
   },
   {
     description:
-      "Social marketplace where shoppers discover and buy from brands with public trust signals. Brands build their reputation through endorsements and ratings, and close sales through in-app chat with photo sharing, referrals and private customer labels.",
+      "Social marketplace where shoppers discover and buy from brands with public trust signals. Brands build their reputation through endorsements and ratings, and close sales through in-app chat with photo sharing, referrals and private customer labels. The web platform is live and the React Native mobile app is nearing release.",
     image: "/projects/ibrid.png",
     name: "iBrid",
-    status: "Live",
+    status: "Live, App Coming",
     statusType: "live",
-    tags: ["Marketplace", "Chat", "Referrals"],
+    tags: ["React", "React Native", "Marketplace", "Chat", "Referrals"],
     url: "https://useibrid.com",
   },
   {
