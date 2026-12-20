@@ -26,7 +26,6 @@
       >
         <span class="bar" :class="{ open: menuOpen }" />
         <span class="bar" :class="{ open: menuOpen }" />
-        <span class="bar" :class="{ open: menuOpen }" />
       </button>
     </div>
 
@@ -218,16 +217,11 @@ onUnmounted(() => {
 }
 
 .bar.open:nth-child(1) {
-  transform: translateY(6.5px) rotate(45deg);
+  transform: translateY(3.25px) rotate(45deg);
 }
 
 .bar.open:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-
-.bar.open:nth-child(3) {
-  transform: translateY(-6.5px) rotate(-45deg);
+  transform: translateY(-3.25px) rotate(-45deg);
 }
 
 /* Mobile menu */
