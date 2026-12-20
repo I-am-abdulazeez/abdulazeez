@@ -25,7 +25,7 @@
   --font-body: "Inter", sans-serif;
 
   /* Spacing */
-  --section-padding: 8rem 0;
+  --section-padding: 6rem;
   --container-max: 900px;
 
   /* Transitions */
@@ -92,7 +92,7 @@ body {
 
 /* Section */
 .section {
-  padding: var(--section-padding);
+  padding-top: var(--section-padding);
 }
 
 /* Section label */
@@ -113,7 +113,7 @@ body {
   font-weight: 400;
   color: var(--color-text-primary);
   line-height: 1.2;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 /* Accent text */
@@ -121,12 +121,15 @@ body {
   color: var(--color-accent);
 }
 
-/* Divider */
+/* Divider (curly underline) */
 .divider {
-  width: 2rem;
-  height: 1px;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M0 4 Q3.5 0 7 4 T14 4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  width: 4.5rem;
+  height: 8px;
   background: var(--color-accent);
-  margin-bottom: 3rem;
+  -webkit-mask: var(--wave) repeat-x left center / 14px 8px;
+  mask: var(--wave) repeat-x left center / 14px 8px;
+  margin-bottom: 2.5rem;
 }
 
 /* Link base */
@@ -195,4 +198,10 @@ body::before {
 .hero__inner {
   position: relative;
   z-index: 1;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-padding: 4rem;
+  }
 }

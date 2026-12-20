@@ -96,6 +96,10 @@
   gap: 1.25rem;
 }
 
+.about__bio .section-title {
+  margin-bottom: 0.5rem;
+}
+
 .about__text {
   color: var(--color-text-secondary);
   font-size: 0.975rem;
