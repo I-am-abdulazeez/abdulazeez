@@ -154,6 +154,20 @@
   border-radius: 2px;
   transition: all var(--transition-base);
   cursor: pointer;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .hero__actions {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 0.75rem 0.5rem;
+    white-space: nowrap;
+  }
 }
 
 .btn--primary {

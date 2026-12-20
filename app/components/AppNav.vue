@@ -68,39 +68,32 @@ const links = [
   { href: "#contact", label: "contact" },
 ];
 
-const toggleMenu = () => {
-  menuOpen.value = !menuOpen.value;
-  if (menuOpen.value) {
-    document.body.style.overflow = "hidden";
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-  } else {
-    document.body.style.overflow = "";
-    document.body.style.position = "";
-    document.body.style.width = "";
-  }
+const lockScroll = (lock: boolean) => {
+  document.documentElement.style.overflow = lock ? "hidden" : "";
 };
 
-onMounted(() => {
-  window.addEventListener("scroll", () => {
-    scrolled.value = window.scrollY > 40;
-  });
-});
+const toggleMenu = () => {
+  menuOpen.value = !menuOpen.value;
+  lockScroll(menuOpen.value);
+};
 
 const closeMenu = () => {
   menuOpen.value = false;
-  document.body.style.overflow = "";
-  document.body.style.position = "";
-  document.body.style.width = "";
+  lockScroll(false);
 };
 
-onUnmounted(() => {
-  document.body.style.overflow = "";
-  document.body.style.position = "";
-  document.body.style.width = "";
+const onScroll = () => {
+  scrolled.value = window.scrollY > 40;
+};
+
+onMounted(() => {
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 });
+
 onUnmounted(() => {
-  document.body.style.overflow = "";
+  window.removeEventListener("scroll", onScroll);
+  lockScroll(false);
 });
 </script>
 
