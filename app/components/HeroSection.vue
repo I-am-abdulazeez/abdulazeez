@@ -3,7 +3,7 @@
     <div class="container hero__inner">
       <div class="hero__tag fade-in">
         <span class="dot" />
-        <span>available for new opportunities</span>
+        <span>Open to full-time and freelance work</span>
       </div>
 
       <h1 class="hero__name fade-in fade-in-delay-1">
@@ -158,7 +158,7 @@
 
 .btn--primary {
   background: var(--color-accent);
-  color: #0a0a0a;
+  color: var(--color-on-accent);
   font-weight: 500;
 }
 

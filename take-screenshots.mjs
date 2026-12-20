@@ -2,6 +2,9 @@
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
+// Sites that should be captured in dark mode.
+const dark = new Set(["stunk", "ibrid"]);
+
 const sites = {
   stunk: "https://stunk.dev",
   buzzable: "https://buzzable.com",
@@ -14,10 +17,26 @@ const sites = {
 mkdirSync("public/projects", { recursive: true });
 const browser = await chromium.launch();
 for (const [name, url] of Object.entries(sites)) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const isDark = dark.has(name);
+  const page = await browser.newPage({
+    colorScheme: isDark ? "dark" : "light",
+    viewport: { width: 1440, height: 900 },
+  });
+  if (isDark) {
+    // Covers common theme storage keys for sites that ignore the OS setting.
+    await page.addInitScript(() => {
+      for (const key of ["theme", "vueuse-color-scheme", "vitepress-theme-appearance", "starlight-theme", "color-theme", "chakra-ui-color-mode"]) {
+        localStorage.setItem(key, "dark");
+      }
+    });
+  }
   try {
     await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });
     await page.waitForTimeout(1500);
+    if (isDark) {
+      const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      console.log(name, "background", bg);
+    }
     await page.screenshot({ path: `public/projects/${name}.png` });
     console.log("saved", name);
   } catch (e) {

@@ -117,7 +117,7 @@ onUnmounted(() => {
 }
 
 .nav--scrolled {
-  background: rgba(10, 10, 10, 0.85);
+  background: var(--color-nav-bg);
   backdrop-filter: blur(12px);
   padding: 1rem 0;
   border-bottom: 1px solid var(--color-border);

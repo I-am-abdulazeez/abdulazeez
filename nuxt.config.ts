@@ -79,7 +79,7 @@ export default defineNuxtConfig({
         },
 
         // Theme
-        { name: 'theme-color', content: '#0a0a0a' },
+        { name: 'theme-color', content: '#0e1116' },
       ],
       script: [
         {

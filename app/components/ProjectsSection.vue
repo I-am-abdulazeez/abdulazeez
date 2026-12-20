@@ -10,7 +10,7 @@
       <div class="projects__grid">
         <component
           :is="project.url ? 'a' : 'div'"
-          v-for="project in projects"
+          v-for="project in mainProjects"
           :key="project.name"
           :href="project.url"
           :target="project.url ? '_blank' : undefined"
@@ -23,12 +23,15 @@
         >
           <div v-if="project.image" class="project__media">
             <img
+              v-if="!failed.includes(project.name)"
               :src="project.image"
               :alt="`Screenshot of ${project.name}`"
               class="project__image"
+              :data-name="project.name"
               loading="lazy"
-              @error="hideImage"
+              @error="markFailed(project.name)"
             />
+            <ProjectCover v-else :name="project.name" />
           </div>
 
           <div class="project__body">
@@ -71,6 +74,40 @@
               {{ project.stars }}
             </div>
           </div>
+          </div>
+        </component>
+      </div>
+
+      <div class="projects__compact">
+        <component
+          :is="project.url ? 'a' : 'div'"
+          v-for="project in compactProjects"
+          :key="project.name"
+          :href="project.url"
+          :target="project.url ? '_blank' : undefined"
+          :rel="project.url ? 'noopener noreferrer' : undefined"
+          class="compact__card"
+          :class="{ 'compact__card--static': !project.url }"
+        >
+          <div class="project__top">
+            <span
+              class="project__status"
+              :class="`project__status--${project.statusType}`"
+            >
+              {{ project.status }}
+            </span>
+            <span v-if="project.url" class="project__arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3 class="compact__name">{{ project.name }}</h3>
+          <p class="compact__desc">{{ project.description }}</p>
+          <div class="project__tags">
+            <span
+              v-for="tag in project.tags.slice(0, 3)"
+              :key="tag"
+              class="project__tag"
+            >
+              {{ tag }}
+            </span>
           </div>
         </component>
       </div>
@@ -118,7 +155,7 @@ const projects: Project[] = [
     description:
       "Social marketplace where shoppers discover and buy from brands with public trust signals. Brands build their reputation through endorsements and ratings, and close sales through in-app chat with photo sharing, referrals and private customer labels. The web platform is live and the React Native mobile app is nearing release.",
     image: "/projects/ibrid.png",
-    name: "iBrid",
+    name: "ibrid",
     status: "Live, App Coming",
     statusType: "live",
     tags: ["React", "React Native", "Marketplace", "Chat", "Referrals"],
@@ -136,16 +173,6 @@ const projects: Project[] = [
   },
   {
     description:
-      "Website for an agribusiness with farms in Osun State and an office in Lagos. Presents produce and livestock, takes orders through WhatsApp, and showcases agricultural investment packages and training.",
-    image: "/projects/farms-mart.png",
-    name: "Olanrewaju Farms Mart",
-    status: "Live",
-    statusType: "live",
-    tags: ["Business Website", "WhatsApp Ordering"],
-    url: "https://olanrewaju-farms-mart.vercel.app/",
-  },
-  {
-    description:
       "Full school management system covering student records, scheduling, and admin workflows. Currently in active development.",
     image: "/projects/mastan.png",
     name: "Mastan",
@@ -153,6 +180,17 @@ const projects: Project[] = [
     statusType: "wip",
     tags: ["React", "TypeScript"],
     url: "https://mastan-app.vercel.app/",
+  },
+  {
+    featured: true,
+    description:
+      "Website for an agribusiness with farms in Osun State and an office in Lagos. Presents produce and livestock, takes orders through WhatsApp, and showcases agricultural investment packages and training.",
+    image: "/projects/farms-mart.png",
+    name: "Olanrewaju Farms Mart",
+    status: "Live",
+    statusType: "live",
+    tags: ["Business Website", "WhatsApp Ordering"],
+    url: "https://olanrewaju-farms-mart.vercel.app/",
   },
   {
     description:
@@ -172,10 +210,25 @@ const projects: Project[] = [
   },
 ];
 
-function hideImage(event: Event) {
-  const media = (event.target as HTMLElement).closest(".project__media");
-  if (media) (media as HTMLElement).style.display = "none";
+const mainProjects = projects.slice(0, -2);
+const compactProjects = projects.slice(-2);
+
+const failed = ref<string[]>([]);
+
+function markFailed(name: string) {
+  if (!failed.value.includes(name)) failed.value.push(name);
 }
+
+// Images that failed before hydration never fire @error on the client.
+onMounted(() => {
+  document
+    .querySelectorAll<HTMLImageElement>(".project__image")
+    .forEach((image) => {
+      if (image.complete && image.naturalWidth === 0 && image.dataset.name) {
+        markFailed(image.dataset.name);
+      }
+    });
+});
 </script>
 
 <style scoped>
@@ -264,7 +317,7 @@ function hideImage(event: Event) {
 .project__status--live {
   color: var(--color-accent);
   background: var(--color-accent-glow);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
 }
 
 .project__status--wip {
@@ -350,6 +403,63 @@ function hideImage(event: Event) {
 .project__stars svg {
   color: #f59e0b;
   flex-shrink: 0;
+}
+
+.projects__compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1rem;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+}
+
+.compact__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-bg);
+  transition: background var(--transition-base);
+}
+
+.compact__card:hover {
+  background: var(--color-bg-card);
+}
+
+.compact__card:hover .project__arrow,
+.compact__card:focus-visible .project__arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.compact__card--static {
+  cursor: default;
+}
+
+.compact__name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+.compact__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  flex: 1;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@media (max-width: 640px) {
+  .projects__compact {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
