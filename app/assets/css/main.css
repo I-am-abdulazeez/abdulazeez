@@ -103,7 +103,7 @@ body {
   color: var(--color-accent);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: 0.25rem;
 }
 
 /* Section title */
