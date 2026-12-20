@@ -109,9 +109,18 @@ onUnmounted(() => {
 }
 
 .nav--scrolled {
+  padding: 1rem 0;
+}
+
+/* Blur lives on a pseudo-element: backdrop-filter on .nav itself would trap
+   the fixed mobile menu inside the nav's box. */
+.nav--scrolled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--color-nav-bg);
   backdrop-filter: blur(12px);
-  padding: 1rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -195,33 +204,37 @@ onUnmounted(() => {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  padding: 12px 11px;
+  margin-right: -11px;
   z-index: 101;
   position: relative;
 }
 
 .bar {
   display: block;
-  width: 24px;
-  height: 1.5px;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
   background: var(--color-text-primary);
   transition: all var(--transition-base);
   transform-origin: center;
 }
 
 .bar.open:nth-child(1) {
-  transform: translateY(3.25px) rotate(45deg);
+  transform: translateY(3.5px) rotate(45deg);
 }
 
 .bar.open:nth-child(2) {
-  transform: translateY(-3.25px) rotate(-45deg);
+  transform: translateY(-3.5px) rotate(-45deg);
 }
 
 /* Mobile menu */
 .nav__mobile {
   position: fixed;
   inset: 0;
-  background: var(--color-bg);
+  background: rgba(14, 17, 22, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   display: flex;
   flex-direction: column;
   justify-content: center;
