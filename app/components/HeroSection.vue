@@ -46,6 +46,14 @@
         <a href="mailto:abdulazeezolamide50@gmail.com" class="social-link">
           Email
         </a>
+        <span class="social-sep">/</span>
+        <a
+          href="/AbdulAzeez-Olanrewaju-CV.pdf"
+          download="AbdulAzeez-Olanrewaju-CV.pdf"
+          class="social-link"
+        >
+          Download CV
+        </a>
       </div>
     </div>
 
