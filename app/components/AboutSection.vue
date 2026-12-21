@@ -11,7 +11,7 @@
           </h2>
 
           <p class="about__text">
-            I'm a Senior Frontend Engineer based in Lagos, Nigeria, with 7+
+            I'm a Senior Frontend Engineer based in Lagos, Nigeria, with 8+
             years of experience crafting production-grade web and mobile
             applications. I've worked across fintech, insurance, edtech, and
             enterprise, always focused on engineering depth and frontend
@@ -53,7 +53,7 @@
 
           <div class="about__card">
             <p class="about__card-label">experience</p>
-            <p class="about__card-value">7+ years</p>
+            <p class="about__card-value">8+ years</p>
           </div>
 
           <div class="about__card">

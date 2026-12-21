@@ -16,7 +16,7 @@
       </p>
 
       <p class="hero__summary fade-in fade-in-delay-3">
-        7+ years building production-grade web and mobile apps across fintech,
+        8+ years building production-grade web and mobile apps across fintech,
         insurance, edtech, and enterprise. Currently at
         <a href="https://buzzable.com" target="_blank" class="hero__link"
           >Buzzable</a

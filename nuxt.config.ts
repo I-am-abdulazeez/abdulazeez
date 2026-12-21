@@ -32,7 +32,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            "Senior Frontend Engineer with 7+ years building web and mobile apps for fintech, insurance and edtech. Creator of Stunk, an open-source state library.",
+            "Senior Frontend Engineer with 8+ years building web and mobile apps for fintech, insurance and edtech. Creator of Stunk, an open-source state library.",
         },
         { name: 'author', content: "Abdul'Azeez Olanrewaju" },
         { name: 'robots', content: 'index, follow' },
@@ -47,7 +47,7 @@ export default defineNuxtConfig({
         {
           property: 'og:description',
           content:
-            "Senior Frontend Engineer with 7+ years building web and mobile apps for fintech, insurance and edtech. Creator of Stunk, an open-source state library.",
+            "Senior Frontend Engineer with 8+ years building web and mobile apps for fintech, insurance and edtech. Creator of Stunk, an open-source state library.",
         },
         { property: 'og:image', content: 'https://abdulazeez.xyz/og-image.png' },
         { property: 'og:image:width', content: '1200' },
@@ -70,7 +70,7 @@ export default defineNuxtConfig({
         {
           name: 'twitter:description',
           content:
-            "Senior Frontend Engineer with 7+ years building web and mobile apps for fintech, insurance and edtech. Creator of Stunk, an open-source state library.",
+            "Senior Frontend Engineer with 8+ years building web and mobile apps for fintech, insurance and edtech. Creator of Stunk, an open-source state library.",
         },
         { name: 'twitter:image', content: 'https://abdulazeez.xyz/og-image.png' },
         {
