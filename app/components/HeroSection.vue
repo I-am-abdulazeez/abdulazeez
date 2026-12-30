@@ -17,7 +17,7 @@
 
       <p class="hero__summary fade-in fade-in-delay-3">
         8+ years building production-grade web and mobile apps across fintech,
-        insurance, edtech, and enterprise. Currently at
+        insurance, edtech, and enterprise, now building AI-powered features. Currently at
         <a href="https://buzzable.com" target="_blank" class="hero__link"
           >Buzzable</a
         >, a community and events platform in San Francisco. Creator of

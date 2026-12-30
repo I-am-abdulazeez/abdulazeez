@@ -15,7 +15,9 @@
             years of experience crafting production-grade web and mobile
             applications. I've worked across fintech, insurance, edtech, and
             enterprise, always focused on engineering depth and frontend
-            quality.
+            quality. These days I also build AI-powered features, from LLM
+            integrations to AI-assisted workflows, and use AI coding tools to
+            ship faster without lowering the bar.
           </p>
 
           <p class="about__text">

@@ -26,14 +26,13 @@
         </div>
       </div>
 
-      <div class="skills__cert">
-        <span class="cert__icon">✦</span>
-        <div>
-          <p class="cert__label">certification</p>
-          <p class="cert__name">
-            Microsoft Certified: Dynamics 365 Business Central Functional
-            Consultant Associate
-          </p>
+      <div class="skills__certs">
+        <div v-for="cert in certs" :key="cert.name" class="skills__cert">
+          <span class="cert__icon">✦</span>
+          <div>
+            <p class="cert__label">certification</p>
+            <p class="cert__name">{{ cert.name }}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -41,6 +40,13 @@
 </template>
 
 <script setup lang="ts">
+const certs = [
+  { name: "Claude 101, Anthropic" },
+  {
+    name: "Microsoft Certified: Dynamics 365 Business Central Functional Consultant Associate",
+  },
+];
+
 const skillGroups = [
   {
     category: "Frontend",
@@ -57,19 +63,21 @@ const skillGroups = [
     ],
   },
   {
+    category: "AI & LLMs",
+    items: [
+      "LLM API Integration",
+      "Prompt Engineering",
+      "LLM-powered UI",
+      "AI Coding Tools",
+    ],
+  },
+  {
     category: "State Management",
     items: ["Stunk", "TanStack Query", "Redux", "Context API", "Pinia"],
   },
   {
-    category: "AI & Real-time",
-    items: [
-      "AI API Integration",
-      "LLM-powered UI",
-      "WebSockets",
-      "Stream Chat",
-      "Real-time Data",
-      "QR Code Generation",
-    ],
+    category: "Real-time",
+    items: ["WebSockets", "Stream Chat", "Real-time Data", "QR Code Generation"],
   },
   {
     category: "UI Libraries",
@@ -142,6 +150,11 @@ const skillGroups = [
   border-color: var(--color-accent);
   color: var(--color-accent);
   background: var(--color-accent-glow);
+}
+
+.skills__certs {
+  display: grid;
+  gap: 1rem;
 }
 
 .skills__cert {
